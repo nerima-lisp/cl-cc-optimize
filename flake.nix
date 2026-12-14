@@ -112,7 +112,14 @@
 
     # Shared feature and layer dependency checks.
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.7.4";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    # Renders docs/ into the site that `packages.docs` builds.
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -145,6 +152,7 @@
       cl-json-kit,
       cl-boundary-kit,
       cl-nix-forge,
+      orgsite,
       paredit-cli,
       treefmt-nix,
       ...
@@ -198,33 +206,16 @@
           };
           default = cl-cc-optimize;
 
-          # Rendered documentation site (Material for MkDocs).
-          # Build fully offline: Material for MkDocs bundles all of its assets,
-          # so no network access is required inside the Nix sandbox. --strict
-          # promotes broken links and unlisted pages to build failures.
-          #
-          # Invoked from the repository root with -f docs/mkdocs.yml (not `cd
-          # docs`), so the config path in the build phase below matches the one
-          # a contributor types by hand.
-          docs = pkgs.stdenvNoCC.mkDerivation {
+          # Rendered documentation site. `orgsite build` fails on a broken link,
+          # a page missing from the nav in docs/orgsite.org, or unsupported
+          # Org syntax.
+          docs = cl-nix-forge.lib.${system}.mkOrgsiteDocs {
+            root = ./docs;
+            orgsite = orgsite.packages.${system}.default;
             pname = "cl-cc-optimize-docs";
             inherit version;
-            src = pkgs.lib.fileset.toSource {
-              root = ./.;
-              fileset = pkgs.lib.fileset.unions [
-                ./docs/mkdocs.yml
-                ./docs/src
-              ];
-            };
-            nativeBuildInputs = [ pkgs.python3Packages.mkdocs-material ];
-            buildPhase = ''
-              runHook preBuild
-              mkdocs build --strict --config-file docs/mkdocs.yml --site-dir "$out"
-              runHook postBuild
-            '';
-            dontInstall = true;
             meta = {
-              description = "Rendered MkDocs (Material) documentation for cl-cc-optimize";
+              description = "Documentation for cl-cc-optimize";
               homepage = "https://github.com/nerima-lisp/cl-cc-optimize";
               license = pkgs.lib.licenses.mit;
             };
@@ -244,7 +235,6 @@
           pkgs = nixpkgs.legacyPackages.${system};
           sourceInclude = [
             ./t/export-surface.txt
-            ./CHANGELOG.md
             ./cl-cc-optimize.asd
           ]
           ++ pkgs.lib.optional (builtins.pathExists ./nix/feature-dependencies.sexp) ./nix/feature-dependencies.sexp;
@@ -264,8 +254,8 @@
           feature-lint = cl-nix-forge.lib.${system}.mkFeatureLintCheck {
             src = featureLintSource.outPath;
             featureDefinitions = "nix/feature-dependencies.sexp";
-            glossary = "docs/src/reference/glossary.md";
-            glossaryHeadingPrefix = "## ";
+            glossary = "docs/src/reference/glossary.org";
+            glossaryHeadingPrefix = "* ";
             exportSurface = "t/export-surface.txt";
             mode = "transition";
             legacyInternalRefs = "t/legacy-internal-refs.sexp";
@@ -310,7 +300,7 @@
           # turning the formatter into an enforced CI gate.
           formatting = treefmtEval.${system}.config.build.check self;
 
-          # The docs package builds with `mkdocs --strict`, so a broken link or
+          # The docs package builds with `orgsite build`, so a broken link or
           # a page missing from the nav fails the build here rather than
           # surfacing later as a failed docs.yml deploy.
           docs = self.packages.${system}.docs;

@@ -1,0 +1,20 @@
+#+TITLE: cl-cc-optimize
+=cl-cc-optimize= is the optimizer subsystem of the [[https://github.com/nerima-lisp/cl-cc][cl-cc]] Common Lisp compiler. It builds control-flow graphs and SSA form over =cl-cc-vm= instruction streams, runs equality saturation through an e-graph, and drives a multi-pass pipeline covering constant folding, inlining, devirtualization, memory/alias analysis, loop transforms, vectorization, and speculative optimization.
+
+#+begin_src lisp
+(cl-cc/optimize:optimize-instructions
+ (list (cl-cc/vm:make-vm-const :dst :r0 :value 2)
+       (cl-cc/vm:make-vm-const :dst :r1 :value 3)
+       (cl-cc/vm:make-vm-add :dst :r2 :lhs :r0 :rhs :r1)
+       (cl-cc/vm:make-vm-halt :reg :r2)))
+;; => a shorter, folded instruction list
+#+end_src
+
+Where to go next:
+
+- [[file:getting-started.org][Getting Started]] to add this system as a dependency and run the optimizer on a small program.
+- [[file:reference/api.org][API Reference]] for every exported symbol.
+- [[file:project/development.org][Development]] to build, test, and measure coverage locally.
+- [[https://github.com/nerima-lisp/cl-cc-optimize/releases][Releases]] for release history.
+
+This project follows the nerima-lisp org's [[https://github.com/nerima-lisp/.github/blob/main/CODING_STANDARD.org][coding]], [[https://github.com/nerima-lisp/.github/blob/main/PACKAGE_STANDARD.org][package]], and [[https://github.com/nerima-lisp/.github/blob/main/TEST_STANDARD.org][test]] standards. For contribution, security, and support policy, see the [[https://github.com/nerima-lisp/.github][nerima-lisp/.github]] repository, which GitHub serves as the default for every repository in the org.

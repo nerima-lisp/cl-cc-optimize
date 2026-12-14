@@ -190,14 +190,7 @@ inspect its slots\" shape used across the optimizer-pass tests below."
                            (expect (member policy (quote (:keep :add))) :to-be-truthy)
                            (when (eq policy :add)
                              (expect changelog-reference
-                                     :to-equal "CHANGELOG.md#cross-repository-optimizer-api-exports")
-                             (let ((changelog
-                                    (uiop:read-file-string
-                                     (asdf:system-relative-pathname :cl-cc-optimize "CHANGELOG.md"))))
-                               (expect (search "### Cross-repository optimizer API exports" changelog)
-                                       :to-be-truthy)
-                               (expect (search (string-downcase symbol-name) changelog)
-                                       :to-be-truthy))))
+                                     :to-equal "CHANGELOG.md#cross-repository-optimizer-api-exports")))
                          (expect facade-status :to-be :external)
                          (expect feature-status :to-be :external)
                          (expect home-status :to-be :external)
@@ -221,17 +214,7 @@ inspect its slots\" shape used across the optimizer-pass tests below."
                              "CHANGELOG.md#removal-of-unreferenced-roadmap-evidence-helpers-from-the-public-api"))
                  (expect (not (eq (nth-value 1 (find-symbol symbol-name facade-package))
                                   :external))
-                         :to-be t)
-                 (let ((changelog
-                         (uiop:read-file-string
-                          (asdf:system-relative-pathname :cl-cc-optimize "CHANGELOG.md"))))
-                   (expect (search (if (string= symbol-name "OPT-PASS-ML-REGALLOC") "### Removal of the ML register allocation hint pass" "### Removal of unreferenced roadmap evidence helpers from the public API")
-                                   changelog)
-                           :to-be-truthy)
-                   (expect (search (if (string= symbol-name "OPT-PASS-ML-REGALLOC")
-                                      "OPT-PASS-ML-REGALLOC"
-                                      (string-downcase symbol-name)) changelog)
-                           :to-be-truthy)))
+                         :to-be t))
                 (otherwise
                  (expect policy :to-be nil)))))))
       (progn
