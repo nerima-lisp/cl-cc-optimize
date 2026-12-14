@@ -264,7 +264,7 @@ Emit a flat instruction list from the CFG (for round-trip testing). Blocks are e
 
 Annotate loop-header blocks with FR-521 VM OSR entry metadata.
 
-The metadata is kept on BASIC-BLOCK via BB-VM-OSR-ENTRY so lower pipeline stages can generate interpreter-vreg to JIT-preg mappings and OSR stubs only when CL-CC/VM:/OSR-ENABLED/ is true.
+The metadata is kept on BASIC-BLOCK via BB-VM-OSR-ENTRY so lower pipeline stages can generate interpreter-vreg to JIT-preg mappings and OSR stubs only when =CL-CC/VM:*OSR-ENABLED*= is true.
 
 ** =cfg-split-critical-edges=
 #+begin_src lisp
@@ -723,7 +723,7 @@ No docstring; behavior documented only by its call sites and tests.
 
 Apply Prolog-unification peephole rules over two-instruction windows.
 
-Rule format: each rule in cl-cc/prolog::/peephole-rules/ is a three-element list (CURRENT-PATTERN NEXT-PATTERN REPLACEMENT-LIST) On a match, both instructions are consumed and REPLACEMENT-LIST sexps emitted. Self-moves (:move :Rx :Rx) are removed in a pre-pass.
+Rule format: each rule in =cl-cc/prolog::*peephole-rules*= is a three-element list (CURRENT-PATTERN NEXT-PATTERN REPLACEMENT-LIST) On a match, both instructions are consumed and REPLACEMENT-LIST sexps emitted. Self-moves (:move :Rx :Rx) are removed in a pre-pass.
 
 ** =opt-pass-superopt=
 #+begin_src lisp
