@@ -99,7 +99,7 @@
     # lock file from also dragging in cl-weave's own input graph (cl-nix-forge,
     # treefmt-nix, and their transitive nixpkgs).
     cl-weave = {
-      url = "github:nerima-lisp/cl-weave/v1.4.0";
+      url = "github:nerima-lisp/cl-weave/v1.7.0";
       flake = false;
     };
 
@@ -158,8 +158,11 @@
       ...
     }:
     let
-      # CI and the release pinset target x86_64-linux.
-      systems = [ "x86_64-linux" ];
+      # CI and the release pinset target x86_64-linux; aarch64-darwin is declared per R-NIX-004.
+      systems = [
+        "x86_64-linux"
+        "aarch64-darwin"
+      ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
 
       # CL_SOURCE_REGISTRY for the test, coverage and dev environments.
