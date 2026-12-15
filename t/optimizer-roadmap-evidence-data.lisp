@@ -12,7 +12,7 @@
 ;;; ─── Optimize roadmap implementation evidence and speculative helpers ─────
 
 (defstruct (opt-roadmap-feature (:conc-name opt-roadmap-feature-))
-  "One FR heading parsed from docs/notes/optimize-passes.md."
+  "One FR heading parsed from docs/notes/optimize-passes.org."
   (id "" :type string)
   (title "" :type string)
   (line 0 :type integer)
@@ -29,10 +29,10 @@
   (summary "" :type string))
 
 (defvar *opt-roadmap-evidence-registry* (make-hash-table :test #'equal)
-  "Maps docs/notes/optimize-passes.md FR ids to implementation evidence.")
+  "Maps docs/notes/optimize-passes.org FR ids to implementation evidence.")
 
 (defvar *opt-backend-roadmap-evidence-registry* (make-hash-table :test #'equal)
-  "Maps docs/notes/optimize-backend.md FR ids to implementation evidence.")
+  "Maps docs/notes/optimize-backend.org FR ids to implementation evidence.")
 
 (defparameter *opt-roadmap-extracted-package-systems*
   '(("packages/ast/"     . :cl-cc-ast)
