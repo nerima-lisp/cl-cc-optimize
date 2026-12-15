@@ -139,17 +139,17 @@
     "cl-cc-vm": {
       "flake": false,
       "locked": {
-        "lastModified": 1791350360,
-        "narHash": "sha256-rk2ZeNmFvrTB/T8lmGYvLin/Xq/s1pimWyb4NI6Q1ZQ=",
+        "lastModified": 1797180226,
+        "narHash": "sha256-Dmi7jBFwbitKPGTc3E/mChCSEj5RK2SRUGitlYhGbTk=",
         "owner": "nerima-lisp",
         "repo": "cl-cc-vm",
-        "rev": "462213fcf5e0e6cecc09992e8cb0b7ed48dbce2f",
+        "rev": "8bada7fa991728a061fb7c6ef4ab55e3f96ed29b",
         "type": "github"
       },
       "original": {
         "owner": "nerima-lisp",
         "repo": "cl-cc-vm",
-        "rev": "462213fcf5e0e6cecc09992e8cb0b7ed48dbce2f",
+        "rev": "8bada7fa991728a061fb7c6ef4ab55e3f96ed29b",
         "type": "github"
       }
     },
@@ -343,6 +343,23 @@
         "type": "github"
       }
     },
+    "cl-crypto-kit": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792829024,
+        "narHash": "sha256-Bn01niMWO8ZHLDX7+63bbwFiXDMQmYVZlkvu5JxejB8=",
+        "owner": "nerima-lisp",
+        "repo": "cl-crypto-kit",
+        "rev": "e6f6a7faf7a1d99a9ed214305821f62f0c00f8d0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nerima-lisp",
+        "ref": "v0.2.2",
+        "repo": "cl-crypto-kit",
+        "type": "github"
+      }
+    },
     "cl-date-kit": {
       "flake": false,
       "locked": {
@@ -408,6 +425,23 @@
         "owner": "nerima-lisp",
         "ref": "v1.1.1",
         "repo": "cl-date-kit",
+        "type": "github"
+      }
+    },
+    "cl-deflate-kit": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795903286,
+        "narHash": "sha256-Z/G3FLTREoAmm5Kholsq1vGMp+cfcFb1A7kef3K5gNA=",
+        "owner": "nerima-lisp",
+        "repo": "cl-deflate-kit",
+        "rev": "fb3c2db109b7f9ed945fa5614c2a63b5587fcb0e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nerima-lisp",
+        "ref": "v0.5.0",
+        "repo": "cl-deflate-kit",
         "type": "github"
       }
     },
@@ -995,6 +1029,23 @@
         "type": "github"
       }
     },
+    "cl-observability-kit": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792597226,
+        "narHash": "sha256-mo1np14L0pCYdYX3Gl/RSSzGzqU0weEfQnokGoa2wZA=",
+        "owner": "nerima-lisp",
+        "repo": "cl-observability-kit",
+        "rev": "c7036f43ac8b69457a2979c2cb2c6806452bd728",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nerima-lisp",
+        "ref": "v1.1.0",
+        "repo": "cl-observability-kit",
+        "type": "github"
+      }
+    },
     "cl-org-kit": {
       "inputs": {
         "cl-boundary-kit": "cl-boundary-kit_4",
@@ -1214,6 +1265,23 @@
         "owner": "nerima-lisp",
         "repo": "cl-regex-kit",
         "rev": "0e5eef4a89a597235ae4c9e80f016bb24c655c83",
+        "type": "github"
+      }
+    },
+    "cl-resilience-kit": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794740940,
+        "narHash": "sha256-2V5PpmhViqZSlfKjL2bgrqCyrpwV7tDv1uhvSQwoCoc=",
+        "owner": "nerima-lisp",
+        "repo": "cl-resilience-kit",
+        "rev": "178b8b4923fb905ee8f49f32df42b01a9a7493a2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nerima-lisp",
+        "ref": "v2.0.0",
+        "repo": "cl-resilience-kit",
         "type": "github"
       }
     },
@@ -1935,15 +2003,19 @@
         "cl-cc-vm": "cl-cc-vm",
         "cl-codec-kit": "cl-codec-kit",
         "cl-concurrent-kit": "cl-concurrent-kit",
+        "cl-crypto-kit": "cl-crypto-kit",
         "cl-date-kit": "cl-date-kit",
+        "cl-deflate-kit": "cl-deflate-kit",
         "cl-host-kit": "cl-host-kit",
         "cl-json-kit": "cl-json-kit",
         "cl-log-kit": "cl-log-kit",
         "cl-nix-forge": "cl-nix-forge",
+        "cl-observability-kit": "cl-observability-kit",
         "cl-parser-kit": "cl-parser-kit",
         "cl-process-kit": "cl-process-kit",
         "cl-prolog-kit": "cl-prolog-kit",
         "cl-regex-kit": "cl-regex-kit",
+        "cl-resilience-kit": "cl-resilience-kit",
         "cl-tty-kit": "cl-tty-kit",
         "cl-weave": "cl-weave",
         "nixpkgs": "nixpkgs",
