@@ -7,7 +7,7 @@
 (in-package :cl-cc/optimize)
 
 (defun optimize-roadmap-doc-features (&optional (pathname (%opt-roadmap-doc-pathname)))
-  "Parse docs/notes/optimize-passes.md and return all FR features in document order."
+  "Parse docs/notes/optimize-passes.org and return all FR features in document order."
   (let ((features nil))
     (loop for line in (host-kit:split-string (host-kit:read-file-string pathname)
                                              :separator '(#\Newline))
@@ -29,7 +29,7 @@
 
 (defun optimize-backend-roadmap-doc-features
     (&optional (pathname (%opt-backend-roadmap-doc-pathname)))
-  "Parse docs/notes/optimize-backend.md and return all FR features in document order."
+  "Parse docs/notes/optimize-backend.org and return all FR features in document order."
   (optimize-roadmap-doc-features pathname))
 
 (defun optimize-backend-roadmap-doc-fr-ids
@@ -40,7 +40,7 @@
 
 (defun optimize-backend-roadmap-status-summary
     (&optional (pathname (%opt-backend-roadmap-doc-pathname)))
-  "Return status counts for docs/notes/optimize-backend.md FR headings.
+  "Return status counts for docs/notes/optimize-backend.org FR headings.
 
 Returned plist keys:
   :total        total FR heading count

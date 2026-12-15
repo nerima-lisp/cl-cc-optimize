@@ -2911,7 +2911,7 @@ Returns the resulting gate value for convenience.
 (cl-cc/optimize:optimize-roadmap-doc-features (&optional (pathname (%opt-roadmap-doc-pathname))))
 ```
 
-Parse docs/notes/optimize-passes.md and return all FR features in document order.
+Parse docs/notes/optimize-passes.org and return all FR features in document order.
 
 ### `optimize-roadmap-doc-fr-ids`
 
@@ -2927,7 +2927,7 @@ Return all optimize roadmap FR ids in document order.
 (cl-cc/optimize:optimize-roadmap-register-doc-evidence (&optional (pathname (%opt-roadmap-doc-pathname))))
 ```
 
-Populate `*opt-roadmap-evidence-registry*` from docs/notes/optimize-passes.md.
+Populate `*opt-roadmap-evidence-registry*` from docs/notes/optimize-passes.org.
 
 ### `lookup-opt-roadmap-evidence`
 
@@ -2943,7 +2943,7 @@ Return implementation evidence for FEATURE-ID, populating the registry lazily.
 (cl-cc/optimize:optimize-backend-roadmap-doc-features (&optional (pathname (%opt-backend-roadmap-doc-pathname))))
 ```
 
-Parse docs/notes/optimize-backend.md and return all FR features in document order.
+Parse docs/notes/optimize-backend.org and return all FR features in document order.
 
 ### `optimize-backend-roadmap-doc-fr-ids`
 
@@ -2959,7 +2959,7 @@ Return all optimize-backend roadmap FR ids in document order.
 (cl-cc/optimize:optimize-backend-roadmap-status-summary (&optional (pathname (%opt-backend-roadmap-doc-pathname))))
 ```
 
-Return status counts for docs/notes/optimize-backend.md FR headings.
+Return status counts for docs/notes/optimize-backend.org FR headings.
 
 Returned plist keys:
 :total        total FR heading count
@@ -2992,7 +2992,7 @@ Accepted STATUS keywords: :implemented, :partial, :planned, :unknown.
 (cl-cc/optimize:optimize-backend-roadmap-register-doc-evidence (&optional (pathname (%opt-backend-roadmap-doc-pathname))))
 ```
 
-Populate `*opt-backend-roadmap-evidence-registry*` from docs/notes/optimize-backend.md.
+Populate `*opt-backend-roadmap-evidence-registry*` from docs/notes/optimize-backend.org.
 
 ### `lookup-opt-backend-roadmap-evidence`
 

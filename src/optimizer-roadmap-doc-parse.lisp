@@ -1,6 +1,6 @@
-;;;; optimizer-roadmap-doc-parse.lisp — roadmap markdown doc parsing
+;;;; optimizer-roadmap-doc-parse.lisp — roadmap Org doc parsing
 ;;;;
-;;;; Line-oriented parsing of the optimizer and backend roadmap markdown
+;;;; Line-oriented parsing of the optimizer and backend roadmap Org
 ;;;; documents: heading detection, and extracting each feature's FR-ID,
 ;;;; title, and status from a heading line. Consumed by
 ;;;; optimizer-roadmap-query.lisp.
@@ -8,23 +8,23 @@
 (in-package :cl-cc/optimize)
 
 (defun %opt-roadmap-doc-pathname ()
-  "Return the canonical docs/notes/optimize-passes.md pathname when available."
-  (let ((checkout-path (merge-pathnames #P"docs/notes/optimize-passes.md" (host-kit:getcwd))))
+  "Return the canonical docs/notes/optimize-passes.org pathname when available."
+  (let ((checkout-path (merge-pathnames #P"docs/notes/optimize-passes.org" (host-kit:getcwd))))
     (or (probe-file checkout-path)
-        (ignore-errors (asdf:system-relative-pathname :cl-cc "docs/notes/optimize-passes.md"))
+        (ignore-errors (asdf:system-relative-pathname :cl-cc "docs/notes/optimize-passes.org"))
         checkout-path)))
 
 (defun %opt-backend-roadmap-doc-pathname ()
-  "Return the canonical docs/notes/optimize-backend.md pathname when available."
-  (let ((checkout-path (merge-pathnames #P"docs/notes/optimize-backend.md" (host-kit:getcwd))))
+  "Return the canonical docs/notes/optimize-backend.org pathname when available."
+  (let ((checkout-path (merge-pathnames #P"docs/notes/optimize-backend.org" (host-kit:getcwd))))
     (or (probe-file checkout-path)
-        (ignore-errors (asdf:system-relative-pathname :cl-cc "docs/notes/optimize-backend.md"))
+        (ignore-errors (asdf:system-relative-pathname :cl-cc "docs/notes/optimize-backend.org"))
         checkout-path)))
 
 (defun %opt-roadmap-heading-p (line)
   "Return T when LINE is an optimize roadmap FR heading."
   (and (>= (length line) 7)
-       (string= "####" (subseq line 0 4))
+       (string= "*** " (subseq line 0 4))
        (search "FR-" line)))
 
 (defun %opt-roadmap-fr-id-from-line (line)
