@@ -46,7 +46,7 @@
       flake = false;
     };
     cl-prolog-kit = {
-      url = "github:nerima-lisp/cl-prolog-kit/v1.5.0";
+      url = "github:nerima-lisp/cl-prolog-kit/v1.7.0";
       flake = false;
     };
     cl-parser-kit = {
@@ -65,7 +65,7 @@
       flake = false;
     };
     cl-concurrent-kit = {
-      url = "github:nerima-lisp/cl-concurrent-kit/v0.6.1";
+      url = "github:nerima-lisp/cl-concurrent-kit/v0.8.0";
       flake = false;
     };
     # cl-host-kit is also a direct :depends-on of cl-cc-optimize: the roadmap
@@ -79,7 +79,7 @@
       flake = false;
     };
     cl-process-kit = {
-      url = "github:nerima-lisp/cl-process-kit/v3.4.0";
+      url = "github:nerima-lisp/cl-process-kit/v3.4.4";
       flake = false;
     };
     cl-codec-kit = {
@@ -106,7 +106,7 @@
     # `flake = true`: checks.paredit-lint below calls its `lib.<system>.mkLintCheck`,
     # a flake output, not just an ASDF source tree.
     paredit-cli = {
-      url = "github:nerima-lisp/paredit-cli/v1.6.3";
+      url = "github:nerima-lisp/paredit-cli/v1.7.5";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
