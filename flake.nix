@@ -65,7 +65,7 @@
       flake = false;
     };
     cl-concurrent-kit = {
-      url = "github:nerima-lisp/cl-concurrent-kit/v0.8.0";
+      url = "github:nerima-lisp/cl-concurrent-kit/v0.6.1";
       flake = false;
     };
     # cl-host-kit is also a direct :depends-on of cl-cc-optimize: the roadmap
@@ -79,7 +79,7 @@
       flake = false;
     };
     cl-process-kit = {
-      url = "github:nerima-lisp/cl-process-kit/v3.4.4";
+      url = "github:nerima-lisp/cl-process-kit/v3.4.0";
       flake = false;
     };
     cl-codec-kit = {
@@ -115,7 +115,7 @@
     # lock file from also dragging in cl-weave's own input graph (cl-nix-forge,
     # treefmt-nix, and their transitive nixpkgs).
     cl-weave = {
-      url = "github:nerima-lisp/cl-weave/v1.7.0";
+      url = "github:nerima-lisp/cl-weave/v1.4.0";
       flake = false;
     };
 
