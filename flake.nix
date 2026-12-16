@@ -46,7 +46,7 @@
       flake = false;
     };
     cl-prolog-kit = {
-      url = "github:nerima-lisp/cl-prolog-kit/v1.5.0";
+      url = "github:nerima-lisp/cl-prolog-kit/v1.7.0";
       flake = false;
     };
     cl-parser-kit = {
